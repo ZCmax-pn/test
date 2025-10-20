@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Battery Monitor - Dark</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Battery Monitor</h1>
+            <p>Интеллектуальная система мониторинга аккумуляторных батарей</p>
+        </header>
+
+        <!-- Статистика -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-number" id="totalDevices">0</div>
+                <div class="stat-label">Устройств</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalBatteries">0</div>
+                <div class="stat-label">Аккумуляторов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="activeConnections">0</div>
+                <div class="stat-label">Подключений</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="lowBatteries">0</div>
+                <div class="stat-label">Низкий заряд</div>
+            </div>
+        </div>
+
+        <nav class="tabs">
+            <button class="tab-button active" data-tab="devices">
+                Устройства
+            </button>
+            <button class="tab-button" data-tab="batteries">
+                Аккумуляторы
+            </button>
+            <button class="tab-button" data-tab="connections">
+                Подключения
+            </button>
+        </nav>
+
+        <main>
+            <!-- Вкладка Устройства -->
+            <section id="devices" class="tab-content active">
+                <div class="section-header">
+                    <h2>Управление устройствами</h2>
+                    <button id="addDeviceBtn" class="btn-primary">
+                        Добавить устройство
+                    </button>
+                </div>
+                <div id="deviceList" class="card-container">
+                    <!-- Список устройств будет здесь -->
+                </div>
+            </section>
+
+            <!-- Вкладка Аккумуляторы -->
+            <section id="batteries" class="tab-content">
+                <div class="section-header">
+                    <h2>Управление аккумуляторами</h2>
+                    <button id="addBatteryBtn" class="btn-primary">
+                        Добавить аккумулятор
+                    </button>
+                </div>
+                <div id="batteryList" class="card-container">
+                    <!-- Список аккумуляторов будет здесь -->
+                </div>
+            </section>
+
+            <!-- Вкладка Подключения -->
+            <section id="connections" class="tab-content">
+                <div class="section-header">
+                    <h2>Управление подключениями</h2>
+                </div>
+                <div class="connection-manager">
+                    <div class="connection-form">
+                        <div class="form-group">
+                            <label for="deviceSelect">Устройство:</label>
+                            <select id="deviceSelect">
+                                <option value="">-- Выберите устройство --</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="batterySelect">Аккумулятор:</label>
+                            <select id="batterySelect">
+                                <option value="">-- Выберите аккумулятор --</option>
+                            </select>
+                        </div>
+                        <button id="connectBtn" class="btn-primary">Подключить</button>
+                    </div>
+                    
+                    <div id="currentConnections">
+                        <h3 style="color: var(--text-primary); margin-bottom: 20px;">Текущие подключения</h3>
+                        <div id="connectionsList">
+                            <!-- Список подключений будет здесь -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Модальное окно устройства -->
+    <div id="deviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="deviceModalTitle">Добавить устройство</h2>
+            <form id="deviceForm">
+                <input type="hidden" id="deviceId">
+                <div class="form-group">
+                    <label for="deviceName">Название:</label>
+                    <input type="text" id="deviceName" required placeholder="Введите название устройства">
+                </div>
+                <div class="form-group">
+                    <label for="firmwareVersion">Версия прошивки:</label>
+                    <input type="text" id="firmwareVersion" required placeholder="Например: v2.1.0">
+                </div>
+                <div class="form-group">
+                    <label for="deviceStatus">Состояние:</label>
+                    <select id="deviceStatus">
+                        <option value="on">Вкл</option>
+                        <option value="off">Выкл</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно аккумулятора -->
+    <div id="batteryModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="batteryModalTitle">Добавить аккумулятор</h2>
+            <form id="batteryForm">
+                <input type="hidden" id="batteryId">
+                <div class="form-group">
+                    <label for="batteryName">Название:</label>
+                    <input type="text" id="batteryName" required placeholder="Введите название АКБ">
+                </div>
+                <div class="form-group">
+                    <label for="voltage">Напряжение (В):</label>
+                    <input type="number" id="voltage" step="0.1" required placeholder="12.0">
+                </div>
+                <div class="form-group">
+                    <label for="capacity">Емкость (%):</label>
+                    <input type="number" id="capacity" min="0" max="100" required placeholder="85">
+                </div>
+                <div class="form-group">
+                    <label for="lifespan">Срок службы (лет):</label>
+                    <input type="number" id="lifespan" required placeholder="3">
+                </div>
+                <button type="submit" class="btn-primary">Сохранить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
