@@ -3,17 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Battery Monitor - Dark</title>
+    <title>SBM</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>Smart Battery Monitor</h1>
+            <h1>SBM</h1>
             <p>Интеллектуальная система мониторинга аккумуляторных батарей</p>
         </header>
-
-        <!-- Статистика -->
         <div class="stats-container">
             <div class="stat-card">
                 <div class="stat-number" id="totalDevices">0</div>
@@ -44,9 +42,7 @@
                 Подключения
             </button>
         </nav>
-
         <main>
-            <!-- Вкладка Устройства -->
             <section id="devices" class="tab-content active">
                 <div class="section-header">
                     <h2>Управление устройствами</h2>
@@ -55,11 +51,8 @@
                     </button>
                 </div>
                 <div id="deviceList" class="card-container">
-                    <!-- Список устройств будет здесь -->
                 </div>
             </section>
-
-            <!-- Вкладка Аккумуляторы -->
             <section id="batteries" class="tab-content">
                 <div class="section-header">
                     <h2>Управление аккумуляторами</h2>
@@ -68,11 +61,8 @@
                     </button>
                 </div>
                 <div id="batteryList" class="card-container">
-                    <!-- Список аккумуляторов будет здесь -->
                 </div>
             </section>
-
-            <!-- Вкладка Подключения -->
             <section id="connections" class="tab-content">
                 <div class="section-header">
                     <h2>Управление подключениями</h2>
@@ -97,15 +87,12 @@
                     <div id="currentConnections">
                         <h3 style="color: var(--text-primary); margin-bottom: 20px;">Текущие подключения</h3>
                         <div id="connectionsList">
-                            <!-- Список подключений будет здесь -->
                         </div>
                     </div>
                 </div>
             </section>
         </main>
     </div>
-
-    <!-- Модальное окно устройства -->
     <div id="deviceModal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>
@@ -131,8 +118,6 @@
             </form>
         </div>
     </div>
-
-    <!-- Модальное окно аккумулятора -->
     <div id="batteryModal" class="modal">
         <div class="modal-content">
             <span class="close">&times;</span>

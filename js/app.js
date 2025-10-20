@@ -264,7 +264,7 @@ function renderBatteryList(batteries, app) {
                         `).join('')}
                     </ul>
                 </div>
-            ` : '<p class="not-connected">🔌 Не подключен</p>'}
+            ` : '<p class="not-connected">Не подключен</p>'}
             <div class="card-actions">
                 <button class="btn-primary edit-battery" data-id="${battery.id}">Редактировать</button>
                 <button class="btn-danger delete-battery" data-id="${battery.id}">Удалить</button>
@@ -312,7 +312,7 @@ function renderConnections(connections, devices, batteries, app) {
         return `
         <div class="connection-item">
             <div class="connection-info">
-                <strong>${device.name}</strong> 🔄 <strong>${battery.name}</strong>
+                <strong>${device.name}</strong> <strong>${battery.name}</strong>
                 <br>
                 <small>Устройство: ${device.firmware_version}, ${device.status === 'on' ? 'Вкл' : 'Выкл'}</small>
                 <br>
